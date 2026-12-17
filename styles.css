@@ -183,6 +183,112 @@ header .logo,
     cursor: pointer;
 }
 
+/* Netflix-Style Video Carousel */
+.netflix-video-section {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 35px 20px 20px 20px;
+}
+
+.netflix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.netflix-title {
+    color: var(--accent-green);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.netflix-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.scroll-btn {
+    background-color: var(--bg-card);
+    color: #ffffff;
+    border: 1px solid rgba(170, 1, 47, 0.7);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-btn:hover {
+    background-color: var(--accent-green);
+    transform: scale(1.08);
+}
+
+.netflix-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 10px 4px 18px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #aa012f #0a192f;
+}
+
+.netflix-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.netflix-track::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+.netflix-track::-webkit-scrollbar-thumb {
+    background: var(--accent-green);
+    border-radius: 10px;
+}
+
+.netflix-card {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.netflix-card:hover {
+    transform: scale(1.04);
+    border-color: var(--accent-green);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+.netflix-card video {
+    width: 100%;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+    background-color: #000000;
+}
+
+.netflix-card-info {
+    padding: 10px 14px;
+    text-align: center;
+}
+
+.netflix-card-info h3 {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+}
+
 /* Main Hero Section */
 .hero-section {
     background-color: var(--bg-dark);
@@ -625,5 +731,13 @@ footer {
     .sound-btn {
         font-size: 0.78rem;
         padding: 5px 10px;
+    }
+
+    .netflix-card {
+        flex: 0 0 260px;
+    }
+
+    .netflix-card video {
+        height: 170px;
     }
 }
