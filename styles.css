@@ -141,6 +141,14 @@ header .logo,
     max-height: 560px;
     display: block;
     object-fit: cover;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.video-wrapper video.is-fading {
+    opacity: 0;
+    transform: scale(0.985);
 }
 
 /* Left & Right Side Navigation Arrows */
@@ -162,12 +170,16 @@ header .logo,
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .video-nav-arrow:hover {
     background-color: rgba(170, 1, 47, 0.90);
     transform: translateY(-50%) scale(1.08);
+}
+
+.video-nav-arrow:active {
+    transform: translateY(-50%) scale(0.96);
 }
 
 .left-arrow {
@@ -197,7 +209,7 @@ header .logo,
     background: rgba(255, 255, 255, 0.45);
     cursor: pointer;
     padding: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .video-dot.active {
