@@ -16,7 +16,7 @@
 
     <!-- Favicon & Stylesheet -->
     <link rel="icon" type="image/png" href="mylogo1.png">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=6">
 
     <title>TG Digital Marketing</title>
 </head>
@@ -39,13 +39,20 @@
         </div>
     </header>
 
-    <!-- Intro Video Section -->
+    <!-- Single Main Video Slider (Intro + 5 Videos with Left/Right Arrows) -->
     <section class="intro-video-section">
         <div class="video-wrapper">
+            <!-- Left Arrow -->
+            <button type="button" class="video-nav-arrow left-arrow" id="prevVideoBtn" aria-label="Previous Video">&#10094;</button>
+
+            <!-- Main Video Player -->
             <video id="introVideo" autoplay muted loop playsinline>
-                <source src="intro.mp4" type="video/mp4">
+                <source id="videoSource" src="intro.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
+
+            <!-- Right Arrow -->
+            <button type="button" class="video-nav-arrow right-arrow" id="nextVideoBtn" aria-label="Next Video">&#10095;</button>
 
             <!-- Custom Sound Controls -->
             <div class="video-controls">
@@ -54,59 +61,9 @@
                 </button>
                 <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0" aria-label="Volume Control">
             </div>
-        </div>
-    </section>
 
-    <!-- Netflix-Style Video Carousel Section -->
-    <section class="netflix-video-section">
-        <div class="netflix-header">
-            <h2 class="netflix-title">Featured Campaigns</h2>
-            <div class="netflix-arrows">
-                <button type="button" class="scroll-btn" id="scrollLeftBtn" aria-label="Scroll left">&#10094;</button>
-                <button type="button" class="scroll-btn" id="scrollRightBtn" aria-label="Scroll right">&#10095;</button>
-            </div>
-        </div>
-
-        <div class="netflix-track" id="netflixTrack">
-            <!-- Video 1 -->
-            <div class="netflix-card">
-                <video src="video1.mp4" controls muted loop playsinline preload="metadata"></video>
-                <div class="netflix-card-info">
-                    <h3>Campaign Showcase 1</h3>
-                </div>
-            </div>
-
-            <!-- Video 2 -->
-            <div class="netflix-card">
-                <video src="video2.mp4" controls muted loop playsinline preload="metadata"></video>
-                <div class="netflix-card-info">
-                    <h3>Campaign Showcase 2</h3>
-                </div>
-            </div>
-
-            <!-- Video 3 -->
-            <div class="netflix-card">
-                <video src="video3.mp4" controls muted loop playsinline preload="metadata"></video>
-                <div class="netflix-card-info">
-                    <h3>Campaign Showcase 3</h3>
-                </div>
-            </div>
-
-            <!-- Video 4 -->
-            <div class="netflix-card">
-                <video src="video4.mp4" controls muted loop playsinline preload="metadata"></video>
-                <div class="netflix-card-info">
-                    <h3>Campaign Showcase 4</h3>
-                </div>
-            </div>
-
-            <!-- Video 5 -->
-            <div class="netflix-card">
-                <video src="video5.mp4" controls muted loop playsinline preload="metadata"></video>
-                <div class="netflix-card-info">
-                    <h3>Campaign Showcase 5</h3>
-                </div>
-            </div>
+            <!-- Slide Indicator Dots -->
+            <div class="video-dots" id="videoDots"></div>
         </div>
     </section>
 
@@ -337,15 +294,65 @@
         });
     </script>
 
-    <!-- Intro Video Sound Control Script -->
+    <!-- Main Video Slider + Sound Control Script -->
     <script>
         (function () {
+            const playlist = [
+                'intro.mp4',
+                'video1.mp4',
+                'video2.mp4',
+                'video3.mp4',
+                'video4.mp4',
+                'video5.mp4'
+            ];
+
+            let currentIndex = 0;
+
             const video = document.getElementById('introVideo');
+            const prevBtn = document.getElementById('prevVideoBtn');
+            const nextBtn = document.getElementById('nextVideoBtn');
             const muteBtn = document.getElementById('muteBtn');
             const volumeSlider = document.getElementById('volumeSlider');
+            const dotsContainer = document.getElementById('videoDots');
 
-            if (!video || !muteBtn || !volumeSlider) return;
+            if (!video || !prevBtn || !nextBtn || !muteBtn || !volumeSlider || !dotsContainer) return;
 
+            // Create indicator dots
+            playlist.forEach(function (_, index) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'video-dot' + (index === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Play video ' + (index + 1));
+                dot.addEventListener('click', function () {
+                    loadVideo(index);
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            function updateDots() {
+                const dots = dotsContainer.querySelectorAll('.video-dot');
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            function loadVideo(index) {
+                currentIndex = (index + playlist.length) % playlist.length;
+                video.src = playlist[currentIndex];
+                video.load();
+                video.play().catch(function () {});
+                updateDots();
+            }
+
+            prevBtn.addEventListener('click', function () {
+                loadVideo(currentIndex - 1);
+            });
+
+            nextBtn.addEventListener('click', function () {
+                loadVideo(currentIndex + 1);
+            });
+
+            // Sound Controls
             function updateButtonText() {
                 if (video.muted || video.volume === 0) {
                     muteBtn.textContent = '🔇 Unmute';
@@ -378,27 +385,6 @@
             });
 
             updateButtonText();
-        })();
-    </script>
-
-    <!-- Netflix Carousel Scroll Script -->
-    <script>
-        (function () {
-            const track = document.getElementById('netflixTrack');
-            const leftBtn = document.getElementById('scrollLeftBtn');
-            const rightBtn = document.getElementById('scrollRightBtn');
-
-            if (!track || !leftBtn || !rightBtn) return;
-
-            const scrollAmount = 340;
-
-            leftBtn.addEventListener('click', function () {
-                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            });
-
-            rightBtn.addEventListener('click', function () {
-                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            });
         })();
     </script>
 
