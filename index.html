@@ -16,7 +16,7 @@
 
     <!-- Favicon & Stylesheet -->
     <link rel="icon" type="image/png" href="mylogo1.png">
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
 
     <title>TG Digital Marketing</title>
 </head>
@@ -294,7 +294,7 @@
         });
     </script>
 
-    <!-- Main Video Slider + Sound Control Script -->
+    <!-- Main Video Slider + Smooth Crossfade + Sound Control Script -->
     <script>
         (function () {
             const playlist = [
@@ -307,6 +307,7 @@
             ];
 
             let currentIndex = 0;
+            let isTransitioning = false;
 
             const video = document.getElementById('introVideo');
             const prevBtn = document.getElementById('prevVideoBtn');
@@ -324,7 +325,9 @@
                 dot.className = 'video-dot' + (index === 0 ? ' active' : '');
                 dot.setAttribute('aria-label', 'Play video ' + (index + 1));
                 dot.addEventListener('click', function () {
-                    loadVideo(index);
+                    if (!isTransitioning && index !== currentIndex) {
+                        loadVideo(index);
+                    }
                 });
                 dotsContainer.appendChild(dot);
             });
@@ -336,20 +339,52 @@
                 });
             }
 
-            function loadVideo(index) {
-                currentIndex = (index + playlist.length) % playlist.length;
-                video.src = playlist[currentIndex];
-                video.load();
+            function fadeInVideo() {
                 video.play().catch(function () {});
+                requestAnimationFrame(function () {
+                    video.classList.remove('is-fading');
+                    isTransitioning = false;
+                });
+            }
+
+            function loadVideo(index) {
+                isTransitioning = true;
+                currentIndex = (index + playlist.length) % playlist.length;
                 updateDots();
+
+                // Step 1: Smoothly fade out current video
+                video.classList.add('is-fading');
+
+                setTimeout(function () {
+                    // Step 2: Swap source and wait for frame data
+                    video.src = playlist[currentIndex];
+                    video.load();
+
+                    let revealed = false;
+                    const revealOnce = function () {
+                        if (revealed) return;
+                        revealed = true;
+                        clearTimeout(fallbackTimer);
+                        fadeInVideo();
+                    };
+
+                    video.addEventListener('loadeddata', revealOnce, { once: true });
+
+                    // Fallback in case a video takes slightly longer or has an issue
+                    const fallbackTimer = setTimeout(revealOnce, 600);
+                }, 260);
             }
 
             prevBtn.addEventListener('click', function () {
-                loadVideo(currentIndex - 1);
+                if (!isTransitioning) {
+                    loadVideo(currentIndex - 1);
+                }
             });
 
             nextBtn.addEventListener('click', function () {
-                loadVideo(currentIndex + 1);
+                if (!isTransitioning) {
+                    loadVideo(currentIndex + 1);
+                }
             });
 
             // Sound Controls
