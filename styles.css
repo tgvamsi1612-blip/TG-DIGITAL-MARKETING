@@ -4,8 +4,8 @@
     --bg-card: #112240;
     --text-white: #ffffff;
     --text-muted: #94a3b8;
-    --accent-green: #8cc63f;
-    --accent-green-hover: #7ab332;
+    --accent-green: #aa012f;
+    --accent-green-hover: #8a0126;
     --border-dark: #1e293b;
 }
 
@@ -133,12 +133,13 @@ header .logo,
 
 .badge {
     display: inline-block;
-    background-color: rgba(140, 198, 63, 0.15);
-    color: var(--accent-green);
+    background-color: rgba(170, 1, 47, 0.22);
+    color: #ffffff;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 6px 14px;
     border-radius: 20px;
+    border: 1px solid rgba(170, 1, 47, 0.65);
     letter-spacing: 1px;
     margin-bottom: 25px;
 }
