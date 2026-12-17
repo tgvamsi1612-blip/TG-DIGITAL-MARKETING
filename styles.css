@@ -27,19 +27,26 @@ body {
     line-height: 1.6;
 }
 
-/* Sticky Navigation Header */
+/* Sticky Navigation Header - Glassy Crimson Finish */
 .navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: rgba(170, 1, 47, 0.95);
-    background-color: #aa012f;
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid #8a0126;
-    padding: 15px 0;
+    background: linear-gradient(
+        180deg,
+        rgba(195, 10, 60, 0.80) 0%,
+        rgba(170, 1, 47, 0.72) 100%
+    );
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    padding: 12px 0;
 }
 
-.nav-container {
+..nav-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
@@ -48,16 +55,42 @@ body {
     align-items: center;
 }
 
+/* 3D Pop-Up Logo Badge */
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    perspective: 600px;
+}
+
 .logo-link img,
 header .logo,
 .nav-logo {
-    height: 45px;
+    height: 48px;
     width: auto;
-    max-height: 45px;
+    max-height: 48px;
     display: block;
     object-fit: contain;
+    background: linear-gradient(145deg, #ffffff, #e6e9f0);
+    padding: 5px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.40),
+        0 2px 4px rgba(0, 0, 0, 0.25),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px) rotateX(6deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.logo-link:hover .nav-logo,
+.logo-link:hover img {
+    transform: translateY(-5px) scale(1.06) rotateX(0deg);
+    box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.50),
+        0 4px 8px rgba(0, 0, 0, 0.30),
+        inset 0 2px 3px rgba(255, 255, 255, 1);
+}
 .nav-links {
     display: flex;
     align-items: center;
