@@ -39,6 +39,24 @@
         </div>
     </header>
 
+    <!-- Intro Video Section -->
+    <section class="intro-video-section">
+        <div class="video-wrapper">
+            <video id="introVideo" autoplay muted loop playsinline>
+                <source src="intro.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <!-- Custom Sound Controls -->
+            <div class="video-controls">
+                <button id="muteBtn" type="button" class="sound-btn" aria-label="Toggle Sound">
+                    🔇 Unmute
+                </button>
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0" aria-label="Volume Control">
+            </div>
+        </div>
+    </section>
+
     <!-- Hero Section -->
     <section id="home" class="hero-section">
         <div class="hero-container">
@@ -264,6 +282,52 @@
                 closeModalPopup();
             }
         });
+    </script>
+
+    <!-- Intro Video Sound Control Script -->
+    <script>
+        (function () {
+            const video = document.getElementById('introVideo');
+            const muteBtn = document.getElementById('muteBtn');
+            const volumeSlider = document.getElementById('volumeSlider');
+
+            if (!video || !muteBtn || !volumeSlider) return;
+
+            function updateButtonText() {
+                if (video.muted || video.volume === 0) {
+                    muteBtn.textContent = '🔇 Unmute';
+                } else if (video.volume < 0.5) {
+                    muteBtn.textContent = '🔉 Sound On';
+                } else {
+                    muteBtn.textContent = '🔊 Sound On';
+                }
+            }
+
+            // Mute / Unmute button click
+            muteBtn.addEventListener('click', function () {
+                if (video.muted || video.volume === 0) {
+                    video.muted = false;
+                    if (video.volume === 0) {
+                        video.volume = 0.7;
+                        volumeSlider.value = 0.7;
+                    }
+                } else {
+                    video.muted = true;
+                    volumeSlider.value = 0;
+                }
+                updateButtonText();
+            });
+
+            // Volume slider drag (increase / decrease)
+            volumeSlider.addEventListener('input', function () {
+                const vol = parseFloat(volumeSlider.value);
+                video.volume = vol;
+                video.muted = (vol === 0);
+                updateButtonText();
+            });
+
+            updateButtonText();
+        })();
     </script>
 
 </body>
