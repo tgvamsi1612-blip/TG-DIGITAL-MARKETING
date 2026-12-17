@@ -46,7 +46,7 @@ body {
     padding: 12px 0;
 }
 
-..nav-container {
+.nav-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
@@ -60,25 +60,26 @@ body {
     display: inline-flex;
     align-items: center;
     perspective: 600px;
+    text-decoration: none;
 }
 
 .logo-link img,
 header .logo,
 .nav-logo {
-    height: 48px;
-    width: auto;
-    max-height: 48px;
-    display: block;
+    height: 48px !important;
+    width: auto !important;
+    max-height: 48px !important;
+    display: block !important;
     object-fit: contain;
-    background: linear-gradient(145deg, #ffffff, #e6e9f0);
-    padding: 5px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: linear-gradient(145deg, #ffffff, #e6e9f0) !important;
+    padding: 5px 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
     box-shadow:
         0 6px 14px rgba(0, 0, 0, 0.40),
         0 2px 4px rgba(0, 0, 0, 0.25),
         inset 0 2px 3px rgba(255, 255, 255, 0.9),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+        inset 0 -2px 4px rgba(0, 0, 0, 0.12) !important;
     transform: translateY(-2px) rotateX(6deg);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -89,8 +90,9 @@ header .logo,
     box-shadow:
         0 12px 24px rgba(0, 0, 0, 0.50),
         0 4px 8px rgba(0, 0, 0, 0.30),
-        inset 0 2px 3px rgba(255, 255, 255, 1);
+        inset 0 2px 3px rgba(255, 255, 255, 1) !important;
 }
+
 .nav-links {
     display: flex;
     align-items: center;
