@@ -1,392 +1,709 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TG Digital Marketing provides digital marketing, SEO, social media marketing, website development, and online advertising services in Hyderabad.">
-    <meta name="google-site-verification" content="fqESyznWyS21FSCo8cXwVpiaHKW7fT9ZoEkzjmwwD7Q">
-    <link rel="canonical" href="https://tgdigimark.online/">
+/* Color Palette Variables */
+:root {
+    --bg-dark: #0a192f;
+    --bg-card: #112240;
+    --text-white: #ffffff;
+    --text-muted: #94a3b8;
+    --accent-green: #aa012f;
+    --accent-green-hover: #8a0126;
+    --border-dark: #1e293b;
+}
 
-    <!-- Open Graph Tags for Social Sharing -->
-    <meta property="og:title" content="TG Digital Marketing — Your Brand. Our Strategy. Digital Growth.">
-    <meta property="og:description" content="Full-service digital marketing agency offering SEO, branding, paid ads, and social media optimization.">
-    <meta property="og:url" content="https://tgdigimark.online/">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://tgdigimark.online/mylogo1.png">
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <!-- Favicon & Stylesheet -->
-    <link rel="icon" type="image/png" href="mylogo1.png">
-    <link rel="stylesheet" href="styles.css?v=6">
+html {
+    scroll-behavior: smooth;
+}
 
-    <title>TG Digital Marketing</title>
-</head>
-<body>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+}
 
-    <!-- Modern Sticky Navigation Header -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo-link">
-                <img src="mylogo1.png" alt="TG Digital Marketing Logo" class="nav-logo">
-            </a>
-            <nav class="nav-links" aria-label="Main Navigation">
-                <a href="#home">Home</a>
-                <a href="#services">Services</a>
-                <a href="#ourclients">Our Clients</a>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact</a>
-                <a href="#contact" class="btn-green nav-cta">Get Started</a>
-            </nav>
-        </div>
-    </header>
+/* Sticky Navigation Header - Glassy Crimson Finish */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(
+        180deg,
+        rgba(195, 10, 60, 0.80) 0%,
+        rgba(170, 1, 47, 0.72) 100%
+    );
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    padding: 12px 0;
+}
 
-    <!-- Single Main Video Slider (Intro + 5 Videos with Left/Right Arrows) -->
-    <section class="intro-video-section">
-        <div class="video-wrapper">
-            <!-- Left Arrow -->
-            <button type="button" class="video-nav-arrow left-arrow" id="prevVideoBtn" aria-label="Previous Video">&#10094;</button>
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-            <!-- Main Video Player -->
-            <video id="introVideo" autoplay muted loop playsinline>
-                <source id="videoSource" src="intro.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+/* 3D Pop-Up Logo Badge */
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    perspective: 600px;
+    text-decoration: none;
+}
 
-            <!-- Right Arrow -->
-            <button type="button" class="video-nav-arrow right-arrow" id="nextVideoBtn" aria-label="Next Video">&#10095;</button>
+.logo-link img,
+header .logo,
+.nav-logo {
+    height: 48px !important;
+    width: auto !important;
+    max-height: 48px !important;
+    display: block !important;
+    object-fit: contain;
+    background: linear-gradient(145deg, #ffffff, #e6e9f0) !important;
+    padding: 5px 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.40),
+        0 2px 4px rgba(0, 0, 0, 0.25),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-2px) rotateX(6deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-            <!-- Custom Sound Controls -->
-            <div class="video-controls">
-                <button id="muteBtn" type="button" class="sound-btn" aria-label="Toggle Sound">
-                    🔇 Unmute
-                </button>
-                <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0" aria-label="Volume Control">
-            </div>
+.logo-link:hover .nav-logo,
+.logo-link:hover img {
+    transform: translateY(-5px) scale(1.06) rotateX(0deg);
+    box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.50),
+        0 4px 8px rgba(0, 0, 0, 0.30),
+        inset 0 2px 3px rgba(255, 255, 255, 1) !important;
+}
 
-            <!-- Slide Indicator Dots -->
-            <div class="video-dots" id="videoDots"></div>
-        </div>
-    </section>
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-container">
-            <span class="badge">FULL-SERVICE DIGITAL MARKETING AGENCY</span>
-            <h1 class="hero-title">
-                Your Brand. <span class="highlight">Our Strategy.</span> Digital Growth.
-            </h1>
-            <p class="hero-subtitle">
-                <strong>TG Digital Marketing</strong> — your trusted partner for building a strong and successful digital presence.
-            </p>
-            <p class="hero-description">
-                We help businesses, startups, educational institutions, and local brands grow online through creative and result-oriented digital marketing solutions.
-            </p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn-green">Get Started</a>
-                <a href="#services" class="btn-outline">Our Services</a>
-            </div>
-        </div>
-    </section>
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
 
-    <!-- Services Section -->
-    <section id="services" class="content-section">
-        <h2 class="section-title">Our Services</h2>
-        <div class="services-grid">
+.nav-links a:hover {
+    color: var(--accent-green);
+}
 
-            <!-- CARD 1 -->
-            <a href="seo.html" class="card-link">
-                <div class="card">
-                    <img src="seo3.png" alt="SEO and Search Marketing">
-                    <h3>SEO &amp; Search Marketing</h3>
-                    <p>Build a strong online presence through optimized campaign strategies.</p>
-                </div>
-            </a>
+.nav-cta {
+    padding: 8px 18px !important;
+    font-size: 0.85rem !important;
+    border-radius: 4px !important;
+}
 
-            <!-- CARD 2 -->
-            <a href="bcd.html" class="card-link">
-                <div class="card">
-                    <img src="bcd.png" alt="Branding and Creative Design">
-                    <h3>Branding &amp; Creative Design</h3>
-                    <p>Custom graphic design and brand development tailored for your business.</p>
-                </div>
-            </a>
+/* Main Video Slider Section */
+.intro-video-section {
+    width: 100%;
+    background-color: var(--bg-dark);
+    padding: 25px 20px 10px 20px;
+}
 
-            <!-- CARD 3 -->
-            <a href="gpa.html" class="card-link">
-                <div class="card">
-                    <img src="gpa.png" alt="Google and Paid Advertising">
-                    <h3>Google &amp; Paid Advertising</h3>
-                    <p>Performance-driven campaigns to boost your client reach.</p>
-                </div>
-            </a>
+.video-wrapper {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(170, 1, 47, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    background-color: #000000;
+}
 
-            <!-- CARD 4 -->
-            <a href="pm.html" class="card-link">
-                <div class="card">
-                    <img src="pm.png" alt="Performance Marketing">
-                    <h3>Performance Marketing</h3>
-                    <p>Data-driven campaigns focused on measurable growth, conversions, and high ROI.</p>
-                </div>
-            </a>
+.video-wrapper video {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    display: block;
+    object-fit: cover;
+}
 
-            <!-- CARD 5 -->
-            <a href="smo.html" class="card-link">
-                <div class="card">
-                    <img src="smo.png" alt="Social Media Optimisation">
-                    <h3>Social Media Optimisation</h3>
-                    <p>Enhance your brand visibility, engagement, and organic reach across all social platforms.</p>
-                </div>
-            </a>
+/* Left & Right Side Navigation Arrows */
+.video-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(10, 25, 47, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
 
-        </div>
-    </section>
+.video-nav-arrow:hover {
+    background-color: rgba(170, 1, 47, 0.90);
+    transform: translateY(-50%) scale(1.08);
+}
 
-    <!-- Our Clients Section -->
-    <section id="ourclients" class="clients-section">
-        <h2 class="section-title">Our Clients</h2>
-        <div class="infinite-slider">
-            <div class="infinite-track">
-                <!-- Set 1: Original 5 Logos -->
-                <div class="client-slide"><img src="inifd.png" alt="INIFD"></div>
-                <div class="client-slide"><img src="nri.png" alt="NRI"></div>
-                <div class="client-slide"><img src="images.jpg" alt="Client Partner"></div>
-                <div class="client-slide"><img src="Aurora.png" alt="Aurora"></div>
-                <div class="client-slide"><img src="chitanya.jpg" alt="Chaitanya"></div>
+.left-arrow {
+    left: 16px;
+}
 
-                <!-- Set 2: Duplicated Set for Seamless Infinite Scroll -->
-                <div class="client-slide" aria-hidden="true"><img src="inifd.png" alt=""></div>
-                <div class="client-slide" aria-hidden="true"><img src="nri.png" alt=""></div>
-                <div class="client-slide" aria-hidden="true"><img src="images.jpg" alt=""></div>
-                <div class="client-slide" aria-hidden="true"><img src="Aurora.png" alt=""></div>
-                <div class="client-slide" aria-hidden="true"><img src="chitanya.jpg" alt=""></div>
-            </div>
-        </div>
-    </section>
+.right-arrow {
+    right: 16px;
+}
 
-    <!-- About Us Section -->
-    <section id="about" class="content-section">
-        <h2 class="section-title">About Us</h2>
-        <p>Welcome to TG Digital Marketing — your trusted partner for building a strong and successful digital presence.</p>
+/* Slide Indicator Dots */
+.video-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 12;
+}
 
-        <p>We help businesses, startups, educational institutions, and local brands grow online through creative and result-oriented digital marketing solutions. Our goal is simple: to connect your brand with the right audience and turn online visibility into real growth.</p>
+.video-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
 
-        <p>From social media marketing and website development to SEO, branding, content creation, and online advertising, we provide practical solutions tailored to your business needs.</p>
+.video-dot.active {
+    background: var(--accent-green);
+    transform: scale(1.25);
+}
 
-        <h3 class="subsection-title">Why Choose TG Digital Marketing?</h3>
-        <ul class="about-list">
-            <li>🚀 Result-focused digital marketing strategies</li>
-            <li>📱 Social media management and marketing</li>
-            <li>🌐 Website design and development</li>
-            <li>🔍 SEO and online visibility</li>
-            <li>🎨 Branding and creative content</li>
-            <li>📈 Lead generation and business growth</li>
-            <li>🤝 Personalized support and professional service</li>
-        </ul>
+/* Floating Sound Control Bar */
+.video-controls {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(10, 25, 47, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 14px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    z-index: 12;
+}
 
-        <p>At TG Digital Marketing, we believe every business has a unique story. We work closely with our clients to understand their goals and create digital strategies that help them reach more people, build their brand, and grow their business.</p>
+.sound-btn {
+    background-color: var(--accent-green);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
 
-        <p class="tagline"><strong>Your Brand. Our Strategy. Digital Growth.</strong></p>
-    </section>
+.sound-btn:hover {
+    background-color: var(--accent-green-hover);
+}
 
-    <!-- Contact Section -->
-    <section id="contact" class="content-section">
-        <h2 class="section-title">Contact Us</h2>
+#volumeSlider {
+    width: 90px;
+    accent-color: #aa012f;
+    cursor: pointer;
+}
 
-        <form action="https://formspree.io/f/xyeybvej" method="POST" class="contact-form">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="name">Full Name *</label>
-                    <input type="text" id="name" name="name" placeholder="Your Full Name" required>
-                </div>
+/* Main Hero Section */
+.hero-section {
+    background-color: var(--bg-dark);
+    padding: 80px 20px 80px 20px;
+    display: flex;
+    align-items: center;
+}
 
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input type="email" id="email" name="email" placeholder="Your Email Address" required>
-                </div>
+.hero-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
 
-                <div class="form-group">
-                    <label for="phone">Mobile Number *</label>
-                    <input type="tel" id="phone" name="phone" pattern="[+0-9\s\-]{7,20}" placeholder="+91 98765 43210" required>
-                </div>
+.badge {
+    display: inline-block;
+    background-color: rgba(170, 1, 47, 0.22);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(170, 1, 47, 0.65);
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
 
-                <div class="form-group">
-                    <label for="subject">Subject *</label>
-                    <input type="text" id="subject" name="subject" placeholder="Project Consultation Inquiry" required>
-                </div>
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    color: var(--text-white);
+}
 
-                <div class="form-group full-width">
-                    <label for="message">Message *</label>
-                    <textarea id="message" name="message" rows="5" placeholder="How can we assist your team?" required></textarea>
-                </div>
-            </div>
+.hero-title .highlight {
+    color: var(--accent-green);
+}
 
-            <button type="submit" class="btn-green full-width-btn">Send Message</button>
-        </form>
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-white);
+    margin-bottom: 12px;
+}
 
-        <div class="contact-info">
-            <!-- Replace +91 00000 00000 with your actual phone number -->
-            <p><strong>📞 Phone:</strong> <a href="tel:+910000000000">+91 00000 00000</a></p>
-            <p><strong>📍 Location:</strong> 201, 2nd Floor, Manjeera Square, Opp. Aster Prime Hospital, Kumar Basti, Beside Punjab National Bank, Mythrivanam, Ameerpet, Hyderabad, Telangana 500038</p>
-        </div>
-    </section>
+.hero-description {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 750px;
+    margin: 0 0 35px 0;
+    line-height: 1.6;
+}
 
-    <!-- Footer -->
-    <footer>
-        &copy; 2026 TGDIGIMARK.ONLINE. ALL RIGHTS RESERVED.
-    </footer>
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-    <!-- Audisankara University Campaign Popup Modal -->
-    <div id="campaignModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 99999; align-items: center; justify-content: center;">
-        <div style="background: #0a192f; border: 1px solid #1e293b; padding: 30px; border-radius: 12px; max-width: 450px; width: 90%; text-align: center; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+.btn-green {
+    background-color: var(--accent-green);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
 
-            <!-- Close Button -->
-            <button type="button" aria-label="Close popup" onclick="closeModalPopup()" style="position: absolute; top: 10px; right: 12px; background: none; border: none; color: #ffffff; font-size: 28px; font-weight: bold; cursor: pointer; z-index: 100000; line-height: 1; padding: 5px 10px;">&times;</button>
+.btn-green:hover {
+    background-color: var(--accent-green-hover);
+}
 
-            <h3 style="color: #ff4d79; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; margin-bottom: 8px; font-weight: 700;">Audisankara University</h3>
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-white);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    border: 1px solid var(--border-dark);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
 
-            <h2 id="modalTitle" style="color: #ffffff; font-size: 1.4rem; margin-bottom: 12px; line-height: 1.2;">🏥 ADMISSIONS OPEN 2026–27</h2>
+.btn-outline:hover {
+    border-color: var(--text-white);
+    background-color: rgba(255, 255, 255, 0.05);
+}
 
-            <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.4;">
-                Shape Your Future in Healthcare with <strong style="color: #ffffff;">Paramedical &amp; Allied Health Sciences</strong>!
-            </p>
+/* Content Sections */
+.content-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    border-top: 1px solid var(--border-dark);
+}
 
-            <ul style="text-align: left; color: #d1d5db; font-size: 0.85rem; margin-bottom: 20px; padding-left: 20px; line-height: 1.6;">
-                <li><strong>Courses:</strong> B.Sc. MLT, Anesthesia, Imaging Tech, Dialysis Tech &amp; more</li>
-                <li>State-of-the-art Labs &amp; Hospital Training</li>
-                <li>100% Placement Support</li>
-            </ul>
+.content-section > p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 1.02rem;
+}
 
-            <a href="https://tgvamsi1612-blip.github.io/AUDISANKARA-UNIVERSITY-ALLIED-HEALTH-SCIENCES/" target="_blank" rel="noopener noreferrer" class="btn-green" style="display: block; text-decoration: none; padding: 12px; text-align: center; border-radius: 6px; font-weight: bold; background-color: #aa012f; color: #ffffff;">Apply Online / Enquire Now</a>
-        </div>
-    </div>
+/* All Section Headings: Our Services, Our Clients, About Us, Contact Us */
+.section-title,
+#services .section-title,
+#ourclients .section-title,
+#about .section-title,
+#contact .section-title {
+    color: var(--accent-green) !important;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
 
-    <!-- Popup Script -->
-    <script>
-        function closeModalPopup() {
-            const modal = document.getElementById('campaignModal');
-            if (modal) {
-                modal.style.setProperty('display', 'none', 'important');
-                sessionStorage.setItem('tgCampaignDismissed', 'true');
-            }
-        }
+.subsection-title {
+    color: var(--accent-green) !important;
+    margin: 25px 0 15px 0;
+    font-size: 1.3rem;
+}
 
-        window.addEventListener('DOMContentLoaded', function () {
-            if (!sessionStorage.getItem('tgCampaignDismissed')) {
-                setTimeout(function () {
-                    const modal = document.getElementById('campaignModal');
-                    if (modal) {
-                        modal.style.setProperty('display', 'flex', 'important');
-                    }
-                }, 3000);
-            }
-        });
+.about-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
 
-        window.addEventListener('click', function (e) {
-            const modal = document.getElementById('campaignModal');
-            if (e.target === modal) {
-                closeModalPopup();
-            }
-        });
+.about-list li {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    padding: 12px 16px;
+    border-radius: 6px;
+    color: var(--text-white);
+    font-size: 0.95rem;
+}
 
-        window.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeModalPopup();
-            }
-        });
-    </script>
+.tagline {
+    color: var(--accent-green) !important;
+    font-size: 1.1rem !important;
+    margin-top: 10px;
+}
 
-    <!-- Main Video Slider + Sound Control Script -->
-    <script>
-        (function () {
-            const playlist = [
-                'intro.mp4',
-                'video1.mp4',
-                'video2.mp4',
-                'video3.mp4',
-                'video4.mp4',
-                'video5.mp4'
-            ];
+/* Services Grid & Cards */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
 
-            let currentIndex = 0;
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
 
-            const video = document.getElementById('introVideo');
-            const prevBtn = document.getElementById('prevVideoBtn');
-            const nextBtn = document.getElementById('nextVideoBtn');
-            const muteBtn = document.getElementById('muteBtn');
-            const volumeSlider = document.getElementById('volumeSlider');
-            const dotsContainer = document.getElementById('videoDots');
+.card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    height: 100%;
+    border: 1px solid var(--border-dark);
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
 
-            if (!video || !prevBtn || !nextBtn || !muteBtn || !volumeSlider || !dotsContainer) return;
+.card-link:hover .card {
+    transform: translateY(-5px);
+    border-color: var(--accent-green);
+}
 
-            // Create indicator dots
-            playlist.forEach(function (_, index) {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'video-dot' + (index === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', 'Play video ' + (index + 1));
-                dot.addEventListener('click', function () {
-                    loadVideo(index);
-                });
-                dotsContainer.appendChild(dot);
-            });
+.card img {
+    max-width: 90px !important;
+    width: 100%;
+    height: 80px;
+    display: block;
+    margin: 0 auto 15px auto;
+    object-fit: contain;
+}
 
-            function updateDots() {
-                const dots = dotsContainer.querySelectorAll('.video-dot');
-                dots.forEach(function (dot, i) {
-                    dot.classList.toggle('active', i === currentIndex);
-                });
-            }
+.card h3 {
+    color: var(--accent-green) !important;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
 
-            function loadVideo(index) {
-                currentIndex = (index + playlist.length) % playlist.length;
-                video.src = playlist[currentIndex];
-                video.load();
-                video.play().catch(function () {});
-                updateDots();
-            }
+.card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
 
-            prevBtn.addEventListener('click', function () {
-                loadVideo(currentIndex - 1);
-            });
+/* Sub-Pages Specific Styles */
+.subpage-hero {
+    text-align: center;
+    padding: 60px 20px 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
 
-            nextBtn.addEventListener('click', function () {
-                loadVideo(currentIndex + 1);
-            });
+.service-logo {
+    max-width: 140px !important;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto !important;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
 
-            // Sound Controls
-            function updateButtonText() {
-                if (video.muted || video.volume === 0) {
-                    muteBtn.textContent = '🔇 Unmute';
-                } else if (video.volume < 0.5) {
-                    muteBtn.textContent = '🔉 Sound On';
-                } else {
-                    muteBtn.textContent = '🔊 Sound On';
-                }
-            }
+/* Our Clients Banner */
+.clients-section {
+    padding: 80px 20px;
+    text-align: center;
+    overflow: hidden;
+    border-top: 1px solid var(--border-dark);
+}
 
-            muteBtn.addEventListener('click', function () {
-                if (video.muted || video.volume === 0) {
-                    video.muted = false;
-                    if (video.volume === 0) {
-                        video.volume = 0.7;
-                        volumeSlider.value = 0.7;
-                    }
-                } else {
-                    video.muted = true;
-                    volumeSlider.value = 0;
-                }
-                updateButtonText();
-            });
+.infinite-slider {
+    width: 100%;
+    max-width: 1100px;
+    height: 110px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+}
 
-            volumeSlider.addEventListener('input', function () {
-                const vol = parseFloat(volumeSlider.value);
-                video.volume = vol;
-                video.muted = (vol === 0);
-                updateButtonText();
-            });
+.infinite-track {
+    display: flex;
+    width: 200%;
+    animation: scrollAll 15s linear infinite;
+}
 
-            updateButtonText();
-        })();
-    </script>
+.infinite-slider:hover .infinite-track {
+    animation-play-state: paused;
+}
 
-</body>
-</html>
+.client-slide {
+    width: 10%;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    flex-shrink: 0;
+}
+
+.client-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+@keyframes scrollAll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Contact & Quote Form Styles */
+.contact-form {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 35px;
+    border-radius: 8px;
+    border: 1px solid var(--border-dark);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-white);
+    text-align: left;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--text-white);
+    outline: none;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-green);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.full-width-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.contact-info {
+    max-width: 800px;
+    margin: 30px auto 0 auto;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+}
+
+.contact-info a {
+    color: var(--accent-green);
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background-color: #060e1a;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-top: 1px solid var(--border-dark);
+}
+
+/* Modal Overlay & Card Styling */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 2.4rem;
+    }
+
+    .client-slide {
+        width: 20%;
+    }
+
+    .nav-links a:not(.nav-cta) {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .video-nav-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .left-arrow {
+        left: 8px;
+    }
+
+    .right-arrow {
+        right: 8px;
+    }
+
+    .video-dots {
+        bottom: 54px;
+    }
+
+    .video-controls {
+        bottom: 10px;
+        right: 10px;
+        padding: 6px 10px;
+        gap: 8px;
+    }
+
+    #volumeSlider {
+        width: 65px;
+    }
+
+    .sound-btn {
+        font-size: 0.78rem;
+        padding: 5px 10px;
+    }
+}
