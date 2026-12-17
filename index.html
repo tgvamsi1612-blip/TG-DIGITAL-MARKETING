@@ -16,7 +16,7 @@
 
     <!-- Favicon & Stylesheet -->
     <link rel="icon" type="image/png" href="mylogo1.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=5">
 
     <title>TG Digital Marketing</title>
 </head>
@@ -53,6 +53,59 @@
                     🔇 Unmute
                 </button>
                 <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0" aria-label="Volume Control">
+            </div>
+        </div>
+    </section>
+
+    <!-- Netflix-Style Video Carousel Section -->
+    <section class="netflix-video-section">
+        <div class="netflix-header">
+            <h2 class="netflix-title">Featured Campaigns</h2>
+            <div class="netflix-arrows">
+                <button type="button" class="scroll-btn" id="scrollLeftBtn" aria-label="Scroll left">&#10094;</button>
+                <button type="button" class="scroll-btn" id="scrollRightBtn" aria-label="Scroll right">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="netflix-track" id="netflixTrack">
+            <!-- Video 1 -->
+            <div class="netflix-card">
+                <video src="video1.mp4" controls muted loop playsinline preload="metadata"></video>
+                <div class="netflix-card-info">
+                    <h3>Campaign Showcase 1</h3>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="netflix-card">
+                <video src="video2.mp4" controls muted loop playsinline preload="metadata"></video>
+                <div class="netflix-card-info">
+                    <h3>Campaign Showcase 2</h3>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="netflix-card">
+                <video src="video3.mp4" controls muted loop playsinline preload="metadata"></video>
+                <div class="netflix-card-info">
+                    <h3>Campaign Showcase 3</h3>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="netflix-card">
+                <video src="video4.mp4" controls muted loop playsinline preload="metadata"></video>
+                <div class="netflix-card-info">
+                    <h3>Campaign Showcase 4</h3>
+                </div>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="netflix-card">
+                <video src="video5.mp4" controls muted loop playsinline preload="metadata"></video>
+                <div class="netflix-card-info">
+                    <h3>Campaign Showcase 5</h3>
+                </div>
             </div>
         </div>
     </section>
@@ -135,7 +188,7 @@
         <h2 class="section-title">Our Clients</h2>
         <div class="infinite-slider">
             <div class="infinite-track">
-                <!-- Set 1: Original 5 Logos (Verify exact filename casing in your repo, e.g. Aurora.png) -->
+                <!-- Set 1: Original 5 Logos -->
                 <div class="client-slide"><img src="inifd.png" alt="INIFD"></div>
                 <div class="client-slide"><img src="nri.png" alt="NRI"></div>
                 <div class="client-slide"><img src="images.jpg" alt="Client Partner"></div>
@@ -231,7 +284,7 @@
             <!-- Close Button -->
             <button type="button" aria-label="Close popup" onclick="closeModalPopup()" style="position: absolute; top: 10px; right: 12px; background: none; border: none; color: #ffffff; font-size: 28px; font-weight: bold; cursor: pointer; z-index: 100000; line-height: 1; padding: 5px 10px;">&times;</button>
 
-            <h3 style="color: #8cc63f; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; margin-bottom: 8px; font-weight: 700;">Audisankara University</h3>
+            <h3 style="color: #ff4d79; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; margin-bottom: 8px; font-weight: 700;">Audisankara University</h3>
 
             <h2 id="modalTitle" style="color: #ffffff; font-size: 1.4rem; margin-bottom: 12px; line-height: 1.2;">🏥 ADMISSIONS OPEN 2026–27</h2>
 
@@ -245,11 +298,11 @@
                 <li>100% Placement Support</li>
             </ul>
 
-            <a href="https://tgvamsi1612-blip.github.io/AUDISANKARA-UNIVERSITY-ALLIED-HEALTH-SCIENCES/" target="_blank" rel="noopener noreferrer" class="btn-green" style="display: block; text-decoration: none; padding: 12px; text-align: center; border-radius: 6px; font-weight: bold; background-color: #8cc63f; color: #ffffff;">Apply Online / Enquire Now</a>
+            <a href="https://tgvamsi1612-blip.github.io/AUDISANKARA-UNIVERSITY-ALLIED-HEALTH-SCIENCES/" target="_blank" rel="noopener noreferrer" class="btn-green" style="display: block; text-decoration: none; padding: 12px; text-align: center; border-radius: 6px; font-weight: bold; background-color: #aa012f; color: #ffffff;">Apply Online / Enquire Now</a>
         </div>
     </div>
 
-    <!-- Popup Script (Shows once per browser session, supports backdrop & Escape key close) -->
+    <!-- Popup Script -->
     <script>
         function closeModalPopup() {
             const modal = document.getElementById('campaignModal');
@@ -303,7 +356,6 @@
                 }
             }
 
-            // Mute / Unmute button click
             muteBtn.addEventListener('click', function () {
                 if (video.muted || video.volume === 0) {
                     video.muted = false;
@@ -318,7 +370,6 @@
                 updateButtonText();
             });
 
-            // Volume slider drag (increase / decrease)
             volumeSlider.addEventListener('input', function () {
                 const vol = parseFloat(volumeSlider.value);
                 video.volume = vol;
@@ -327,6 +378,27 @@
             });
 
             updateButtonText();
+        })();
+    </script>
+
+    <!-- Netflix Carousel Scroll Script -->
+    <script>
+        (function () {
+            const track = document.getElementById('netflixTrack');
+            const leftBtn = document.getElementById('scrollLeftBtn');
+            const rightBtn = document.getElementById('scrollRightBtn');
+
+            if (!track || !leftBtn || !rightBtn) return;
+
+            const scrollAmount = 340;
+
+            leftBtn.addEventListener('click', function () {
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+
+            rightBtn.addEventListener('click', function () {
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
         })();
     </script>
 
